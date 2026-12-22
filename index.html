@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Video Assistant</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Serif+Display&family=Poppins:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<!-- Visual style adapted from "Marginalia" by Kedhareswer Naidu (MIT). -->
+</head>
+<body>
+
+<header class="bar">
+  <a href="#start">Transcript</a>
+  <nav id="nav" hidden><a href="#notes">notes</a><a href="#ask">ask</a></nav>
+</header>
+
+<main>
+<section class="sheet paper cover" id="start">
+  <p class="hand aside">paste a video in,<br>get the gist out</p>
+  <h1 class="title" aria-label="Transcript">Transcript</h1>
+  <svg class="swoosh draw" viewBox="0 0 600 40" aria-hidden="true"><path pathLength="1" d="M6 28C140 8 330 6 590 14Q600 18 576 22L330 30"/></svg>
+  <p class="lede">Turn a video into a transcript, a summary and answers to your questions.</p>
+
+  <form id="form" novalidate>
+    <label class="field"><span>YouTube link or file path</span>
+      <input id="source" type="text" placeholder="https://youtube.com/watch?v=… or C:\videos\meeting.mp4" autocomplete="off">
+    </label>
+    <label class="drop" id="drop">
+      <input id="file" type="file" accept=".mp4,.mov,.mkv,.webm,.mp3,.wav,.m4a">
+      <span id="filename">Or upload an MP4: click to choose, or drag it here</span>
+    </label>
+    <div class="row">
+      <label class="lang">Spoken language
+        <select id="language"><option value="english">English</option><option value="hinglish">Hinglish</option></select>
+      </label>
+      <button class="go" type="submit">Analyse</button>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+    <button type="button" class="link hand" id="sample">see it with sample notes</button>
+  </form>
+</section>
+
+<section class="sheet night wait" id="wait" hidden aria-live="polite">
+  <h2>Working on it</h2>
+  <p class="hand" id="waitnote">listening to your video…</p>
+  <svg class="wave" viewBox="0 0 400 60" aria-hidden="true"><path pathLength="1" d="M4 30q10-22 20 0t20 0q10-34 20 0t20 0q10-14 20 0t20 0q10-28 20 0t20 0q10-18 20 0t20 0q10-36 20 0t20 0q10-12 20 0t20 0q10-24 20 0t20 0"/></svg>
+  <p class="small" id="timer">0:00</p>
+</section>
+
+<div id="results" hidden>
+  <section class="sheet paper" id="notes">
+    <div class="wrap">
+      <p class="hand sample-flag" id="flag" hidden>these are made-up sample notes</p>
+      <h2 id="vtitle"></h2>
+      <div class="cols">
+        <article>
+          <h3>Summary</h3>
+          <div id="summary" class="prose"></div>
+        </article>
+        <aside>
+          <h3>Action items</h3><div id="actions"></div>
+          <h3>Key decisions</h3><div id="decisions"></div>
+          <h3>Open questions</h3><div id="questions"></div>
+        </aside>
+      </div>
+      <details>
+        <summary>Full transcript</summary>
+        <div class="tools"><button class="link" id="copy">Copy</button><button class="link" id="download">Download .txt</button></div>
+        <div id="transcript" class="prose"></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="sheet night" id="ask">
+    <div class="wrap narrow">
+      <h2>Ask the video</h2>
+      <p class="hand">answers come from the transcript</p>
+      <div id="log" aria-live="polite"></div>
+      <div id="chips" class="chips"><button>What are the main points?</button><button>What do I need to do next?</button></div>
+      <form id="chat"><input id="q" placeholder="Type a question" aria-label="Your question" autocomplete="off"><button class="go">Ask</button></form>
+      <button class="link hand" id="again">start with another video</button>
+    </div>
+  </section>
+</div>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
